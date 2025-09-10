@@ -60,7 +60,8 @@ function AppContent() {
     } catch (error) {
       setIsProcessing(false);
       console.error('File upload error:', error);
-      showToast('error', 'アップロードに失敗しました', 'CSVフォーマットを確認して、もう一度お試しください。');
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      showToast('error', 'アップロードに失敗しました', `エラー詳細: ${errorMessage}`);
     }
   }, [transformCsvToGantt, uploadFile, showToast]);
 

@@ -38,29 +38,29 @@ function AppContent() {
     try {
       setIsProcessing(true);
       setProcessingProgress(20);
-      setProcessingStatus('Validating CSV structure...');
+      setProcessingStatus('CSVの構造を検証中...');
 
       const transformedData = await transformCsvToGantt(csvContent, file.name);
       
       setProcessingProgress(80);
-      setProcessingStatus('Generating Gantt chart...');
+      setProcessingStatus('ガントチャートを生成中...');
 
       await uploadFile(file, transformedData);
       
       setGanttData(transformedData);
       
       setProcessingProgress(100);
-      setProcessingStatus('Complete!');
+      setProcessingStatus('完了！');
       
       setTimeout(() => {
         setIsProcessing(false);
-        showToast('success', 'CSV uploaded successfully!', `${transformedData.length} tasks processed and chart generated.`);
+        showToast('success', 'CSVのアップロードが成功しました！', `${transformedData.length}個のタスクが処理され、チャートが生成されました。`);
       }, 500);
 
     } catch (error) {
       setIsProcessing(false);
       console.error('File upload error:', error);
-      showToast('error', 'Upload failed', 'Please check your CSV format and try again.');
+      showToast('error', 'アップロードに失敗しました', 'CSVフォーマットを確認して、もう一度お試しください。');
     }
   }, [transformCsvToGantt, uploadFile, showToast]);
 
@@ -79,7 +79,7 @@ function AppContent() {
 
   const clearData = useCallback(() => {
     setGanttData([]);
-    showToast('success', 'Data cleared', 'You can now upload a new CSV file.');
+    showToast('success', 'データをクリアしました', '新しいCSVファイルをアップロードできます。');
   }, [showToast]);
 
   const handleExport = useCallback(() => {
@@ -96,7 +96,7 @@ function AppContent() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     
-    showToast('success', 'Export complete', 'Gantt data downloaded as JSON file.');
+    showToast('success', 'エクスポート完了', 'ガントデータがJSONファイルとしてダウンロードされました。');
   }, [ganttData, showToast]);
 
   const scrollToUpload = useCallback(() => {
@@ -121,7 +121,7 @@ Post-Launch Support,2024-03-23,2024-04-22,0,Deployment`;
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     
-    showToast('success', 'Sample downloaded', 'Use this template to format your CSV file.');
+    showToast('success', 'サンプルをダウンロードしました', 'このテンプレートを使用してCSVファイルをフォーマットしてください。');
   }, [showToast]);
 
   return (
@@ -135,8 +135,8 @@ Post-Launch Support,2024-03-23,2024-04-22,0,Deployment`;
                 <i className="fas fa-chart-gantt text-primary-foreground text-sm"></i>
               </div>
               <div>
-                <h1 className="text-xl font-semibold text-foreground">CSV to Gantt</h1>
-                <p className="text-sm text-muted-foreground">Project timeline visualizer</p>
+                <h1 className="text-xl font-semibold text-foreground">CSVからガントチャートへ</h1>
+                <p className="text-sm text-muted-foreground">プロジェクトタイムライン可視化ツール</p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
@@ -151,7 +151,7 @@ Post-Launch Support,2024-03-23,2024-04-22,0,Deployment`;
                 data-testid="button-export"
               >
                 <i className="fas fa-download"></i>
-                <span>Export</span>
+                <span>エクスポート</span>
               </button>
             </div>
           </div>

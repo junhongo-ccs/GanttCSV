@@ -54,11 +54,11 @@ export default function FileUpload({
 
   const processFile = async (file: File) => {
     if (!file.name.endsWith('.csv') && file.type !== 'text/csv') {
-      throw new Error('Please select a valid CSV file');
+      throw new Error('有効なCSVファイルを選択してください');
     }
 
     if (file.size > 10 * 1024 * 1024) {
-      throw new Error('File size must be less than 10MB');
+      throw new Error('ファイルサイズは10MB未満である必要があります');
     }
 
     try {
@@ -77,7 +77,7 @@ export default function FileUpload({
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => resolve(e.target?.result as string);
-      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.onerror = () => reject(new Error('ファイルの読み込みに失敗しました'));
       reader.readAsText(file);
     });
   };

@@ -53,10 +53,10 @@ export default function DataPreview({ tasks, onClearData, className = '' }: Data
   };
 
   const getStatusText = (progress: number): string => {
-    if (progress === 100) return 'Complete';
-    if (progress >= 50) return 'In Progress';
-    if (progress > 0) return 'Started';
-    return 'Not Started';
+    if (progress === 100) return '完了';
+    if (progress >= 50) return '進行中';
+    if (progress > 0) return '開始済み';
+    return '未開始';
   };
 
   return (
@@ -64,8 +64,8 @@ export default function DataPreview({ tasks, onClearData, className = '' }: Data
       <div className="p-6 border-b border-border">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-lg font-semibold text-foreground">Data Preview</h2>
-            <p className="text-sm text-muted-foreground">{tasks.length} tasks loaded successfully</p>
+            <h2 className="text-lg font-semibold text-foreground">データプレビュー</h2>
+            <p className="text-sm text-muted-foreground">{tasks.length}個のタスクが正常に読み込まれました</p>
           </div>
           <div className="flex items-center space-x-2">
             <button 
@@ -74,7 +74,7 @@ export default function DataPreview({ tasks, onClearData, className = '' }: Data
               data-testid="button-toggle-view"
             >
               <i className="fas fa-eye"></i>
-              <span className="ml-1 hidden sm:inline">{showDetailed ? 'Simple' : 'Detailed'} View</span>
+              <span className="ml-1 hidden sm:inline">{showDetailed ? 'シンプル' : '詳細'} ビュー</span>
             </button>
             <button 
               onClick={onClearData}
@@ -82,7 +82,7 @@ export default function DataPreview({ tasks, onClearData, className = '' }: Data
               data-testid="button-clear-data"
             >
               <i className="fas fa-times"></i>
-              <span className="ml-1 hidden sm:inline">Clear</span>
+              <span className="ml-1 hidden sm:inline">クリア</span>
             </button>
           </div>
         </div>
@@ -92,14 +92,14 @@ export default function DataPreview({ tasks, onClearData, className = '' }: Data
         <table className="w-full">
           <thead className="bg-muted">
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Task</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Start</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">End</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Duration</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Progress</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">タスク</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">開始</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">終了</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">期間</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">進捗</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">ステータス</th>
               {showDetailed && (
-                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">Dependencies</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">依存関係</th>
               )}
             </tr>
           </thead>
@@ -121,7 +121,7 @@ export default function DataPreview({ tasks, onClearData, className = '' }: Data
                 </td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">{formatDate(task.startDate)}</td>
                 <td className="px-4 py-3 text-sm text-muted-foreground">{formatDate(task.endDate)}</td>
-                <td className="px-4 py-3 text-sm text-muted-foreground">{calculateDuration(task.startDate, task.endDate)} days</td>
+                <td className="px-4 py-3 text-sm text-muted-foreground">{calculateDuration(task.startDate, task.endDate)}日</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center space-x-2">
                     <div className="w-16 bg-muted rounded-full h-2">

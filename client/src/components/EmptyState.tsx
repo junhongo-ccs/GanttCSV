@@ -11,10 +11,10 @@ export default function EmptyState({ onUploadRequested, onSampleRequested }: Emp
       <div className="w-24 h-24 mx-auto bg-muted rounded-full flex items-center justify-center mb-6">
         <i className="fas fa-chart-gantt text-4xl text-muted-foreground"></i>
       </div>
-      <h3 className="text-lg font-semibold text-foreground mb-2">Ready to visualize your project timeline?</h3>
+      <h3 className="text-lg font-semibold text-foreground mb-2">プロジェクトのタイムラインを可視化する準備はできていますか？</h3>
       <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-        Upload a CSV file with your project tasks to generate an interactive Gantt chart. 
-        Perfect for project planning and timeline visualization.
+        プロジェクトタスクが含まれたCSVファイルをアップロードして、インタラクティブなガントチャートを生成しましょう。
+        プロジェクト計画とタイムライン可視化に最適です。
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <button 
@@ -23,7 +23,7 @@ export default function EmptyState({ onUploadRequested, onSampleRequested }: Emp
           data-testid="button-upload-csv"
         >
           <i className="fas fa-upload mr-2"></i>
-          Upload CSV File
+          CSVファイルをアップロード
         </button>
         <button 
           onClick={onSampleRequested}
@@ -31,7 +31,7 @@ export default function EmptyState({ onUploadRequested, onSampleRequested }: Emp
           data-testid="button-download-sample"
         >
           <i className="fas fa-download mr-2"></i>
-          Download Sample CSV
+          サンプルCSVをダウンロード
         </button>
       </div>
     </div>

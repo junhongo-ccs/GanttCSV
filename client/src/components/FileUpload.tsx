@@ -85,9 +85,9 @@ export default function FileUpload({
   return (
     <div className={`bg-card rounded-lg border border-border p-6 shadow-sm ${className}`}>
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-foreground mb-2">Upload CSV File</h2>
+        <h2 className="text-lg font-semibold text-foreground mb-2">CSVファイルをアップロード</h2>
         <p className="text-sm text-muted-foreground">
-          Upload a CSV file containing your project tasks with columns for Task Name, Start Date, End Date, and optionally Progress and Dependencies.
+          タスク名、開始日、終了日、および任意で進捗と依存関係の列を含むプロジェクトタスクのCSVファイルをアップロードしてください。
         </p>
       </div>
       
@@ -110,8 +110,8 @@ export default function FileUpload({
             <i className="fas fa-cloud-upload-alt text-2xl text-muted-foreground"></i>
           </div>
           <div className="space-y-2">
-            <p className="text-lg font-medium text-foreground">Drop CSV file here or click to browse</p>
-            <p className="text-sm text-muted-foreground">Supports .csv files up to 10MB</p>
+            <p className="text-lg font-medium text-foreground">CSVファイルをここにドロップするか、クリックして参照</p>
+            <p className="text-sm text-muted-foreground">最大10MBの.csvファイルをサポート</p>
           </div>
           <button 
             disabled={disabled}
@@ -121,7 +121,7 @@ export default function FileUpload({
             data-testid="button-choose-file"
           >
             <i className="fas fa-folder-open mr-2"></i>
-            Choose File
+            ファイルを選択
           </button>
         </div>
         <input 
@@ -135,16 +135,16 @@ export default function FileUpload({
       </div>
 
       <div className="mt-6 p-4 bg-muted/50 rounded-lg">
-        <h3 className="text-sm font-medium text-foreground mb-2">Expected CSV Format:</h3>
+        <h3 className="text-sm font-medium text-foreground mb-2">期待されるCSVフォーマット:</h3>
         <div className="bg-card border border-border rounded text-sm font-mono overflow-x-auto">
           <table className="w-full">
             <thead className="bg-muted">
               <tr>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Task Name</th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Start Date</th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">End Date</th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Progress</th>
-                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">Dependencies</th>
+                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">タスク名</th>
+                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">開始日</th>
+                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">終了日</th>
+                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">進捗</th>
+                <th className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">依存関係</th>
               </tr>
             </thead>
             <tbody>

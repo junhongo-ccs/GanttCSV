@@ -12,9 +12,9 @@ export default function GanttChart({ tasks, onTaskUpdated }: GanttChartProps) {
   const [selectedTask, setSelectedTask] = useState<GanttTask | null>(null);
 
   const timeRanges = [
-    { value: 'month', label: 'Month' },
-    { value: 'quarter', label: 'Quarter' },
-    { value: 'year', label: 'Year' }
+    { value: 'month', label: '月' },
+    { value: 'quarter', label: '四半期' },
+    { value: 'year', label: '年' }
   ];
 
   const chartColors = [
@@ -26,10 +26,10 @@ export default function GanttChart({ tasks, onTaskUpdated }: GanttChartProps) {
   ];
 
   const legendItems = [
-    { label: 'Completed', color: 'hsl(142 76% 36%)' },
-    { label: 'In Progress', color: 'hsl(213 94% 68%)' },
-    { label: 'Pending', color: 'hsl(45 93% 47%)' },
-    { label: 'Not Started', color: 'hsl(210 20% 90%)' },
+    { label: '完了', color: 'hsl(142 76% 36%)' },
+    { label: '進行中', color: 'hsl(213 94% 68%)' },
+    { label: '保留中', color: 'hsl(45 93% 47%)' },
+    { label: '未開始', color: 'hsl(210 20% 90%)' },
   ];
 
   const getEarliestDate = (): Date => {
@@ -145,8 +145,8 @@ export default function GanttChart({ tasks, onTaskUpdated }: GanttChartProps) {
       <div className="p-6 border-b border-border">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center space-y-4 sm:space-y-0">
           <div>
-            <h2 className="text-lg font-semibold text-foreground">Project Timeline</h2>
-            <p className="text-sm text-muted-foreground">Interactive Gantt chart visualization</p>
+            <h2 className="text-lg font-semibold text-foreground">プロジェクトタイムライン</h2>
+            <p className="text-sm text-muted-foreground">インタラクティブなガントチャート可視化</p>
           </div>
           <div className="flex items-center space-x-2">
             <div className="flex items-center space-x-1 bg-muted rounded-lg p-1">
@@ -211,7 +211,7 @@ export default function GanttChart({ tasks, onTaskUpdated }: GanttChartProps) {
                     <div>
                       <p className="text-sm font-medium text-foreground">{task.taskName}</p>
                       <p className="text-xs text-muted-foreground">
-                        {calculateDuration(task.startDate, task.endDate)} days • {task.progress}% complete
+                        {calculateDuration(task.startDate, task.endDate)} 日 • {task.progress}% 完了
                       </p>
                     </div>
                   </div>

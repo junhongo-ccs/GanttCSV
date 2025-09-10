@@ -14,8 +14,8 @@ export default function ProcessingState({ progress, statusText, className = '' }
           <div className="w-full h-full bg-primary rounded-full"></div>
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-foreground">Processing CSV File</h3>
-          <p className="text-sm text-muted-foreground">Parsing data and generating Gantt chart...</p>
+          <h3 className="text-lg font-semibold text-foreground">CSVファイルを処理中</h3>
+          <p className="text-sm text-muted-foreground">データを解析してガントチャートを生成しています...</p>
         </div>
       </div>
       <div className="mt-4">

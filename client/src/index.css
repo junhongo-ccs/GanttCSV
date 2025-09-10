@@ -37,9 +37,9 @@
   --sidebar-accent-foreground: hsl(210 13% 15%);
   --sidebar-border: hsl(210 20% 90%);
   --sidebar-ring: hsl(213 94% 68%);
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-sans: 'Roboto', sans-serif;
+  --font-serif: 'Roboto', sans-serif;
+  --font-mono: 'Roboto', sans-serif;
   --radius: 0.5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(213 94% 68% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(213 94% 68% / 0.00);

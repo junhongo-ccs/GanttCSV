@@ -70,7 +70,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const updatedFile = await storage.createCsvFile({
         filename: existingFile.filename,
         originalData: existingFile.originalData,
-        ganttData: { tasks: body.tasks } as any
+        ganttData: { tasks: body.tasks } as Record<string, any>
       });
 
       res.json(updatedFile);

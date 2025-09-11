@@ -210,12 +210,17 @@ export class GanttChart {
   private showTooltip(event: MouseEvent, task: GanttTask): void {
     const tooltip = document.createElement('div');
     tooltip.className = 'gantt-tooltip';
-    tooltip.innerHTML = `
-      <strong>${task.taskName}</strong><br>
-      開始: ${this.formatDate(new Date(task.startDate))}<br>
-      終了: ${this.formatDate(new Date(task.endDate))}<br>
-      進捗: ${task.progress}%
-    `;
+    
+    const taskNameElement = document.createElement('strong');
+    taskNameElement.textContent = task.taskName;
+    
+    tooltip.appendChild(taskNameElement);
+    tooltip.appendChild(document.createElement('br'));
+    tooltip.appendChild(document.createTextNode(`開始: ${this.formatDate(new Date(task.startDate))}`));
+    tooltip.appendChild(document.createElement('br'));
+    tooltip.appendChild(document.createTextNode(`終了: ${this.formatDate(new Date(task.endDate))}`));
+    tooltip.appendChild(document.createElement('br'));
+    tooltip.appendChild(document.createTextNode(`進捗: ${task.progress}%`));
 
     document.body.appendChild(tooltip);
 

@@ -1,0 +1,17 @@
+{
+  "name": "standalone-gantt-chart",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "日本語対応の単一HTMLファイル ガントチャート生成ツール",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "vite-plugin-singlefile": "^2.0.2"
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV to ガントチャート変換ツール</title>
+  <meta name="description" content="CSVファイルを読み込んで美しいガントチャートに変換します。完全オフライン対応の日本語ツール。">
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <h1>CSV to ガントチャート変換ツール</h1>
+      <div class="upload-section">
+        <input type="file" id="csvInput" accept=".csv" style="display: none">
+        <div class="file-drop-zone" id="dropZone">
+          <div class="drop-content">
+            <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17,8 12,3 7,8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p class="drop-text">CSVファイルをドロップするか、クリックして選択</p>
+            <p class="drop-hint">形式: タスク名, 開始日, 終了日, 進捗率, 依存関係</p>
+            <button class="select-button">ファイルを選択</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sample-section">
+        <button id="downloadSample" class="sample-button">サンプルCSVをダウンロード</button>
+      </div>
+      
+      <div class="processing" id="processing" style="display: none;">
+        <div class="spinner"></div>
+        <p>処理中...</p>
+      </div>
+      
+      <div class="error-message" id="errorMessage" style="display: none;"></div>
+      
+      <div class="controls" id="controls" style="display: none;">
+        <div class="control-group">
+          <label for="timeRange">表示期間:</label>
+          <select id="timeRange">
+            <option value="month">月</option>
+            <option value="quarter" selected>四半期</option>
+            <option value="year">年</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>
+            <input type="checkbox" id="showProgress" checked> 進捗表示
+          </label>
+        </div>
+        <div class="control-group">
+          <label>
+            <input type="checkbox" id="showDependencies" checked> 依存関係表示
+          </label>
+        </div>
+        <button id="exportData" class="export-button">データをエクスポート</button>
+      </div>
+      
+      <div class="gantt-container" id="ganttContainer" style="display: none;">
+        <div class="gantt-chart" id="ganttChart"></div>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="./app.ts"></script>
+</body>
+</html>
